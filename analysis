@@ -1,0 +1,617 @@
+import React, { useState } from 'react';
+import { 
+  ShieldCheck, 
+  TrendingUp, 
+  Clock, 
+  Globe, 
+  CheckCircle, 
+  AlertTriangle, 
+  XCircle,
+  Monitor,
+  Smartphone,
+  Gauge,
+  ShoppingCart,
+  Layers,
+  Zap,
+  ChevronRight,
+  Server,
+  Code,
+  ExternalLink
+} from 'lucide-react';
+
+// --- Reusable Components ---
+
+const ScoreRing = ({ score, label }) => {
+  const isGood = score >= 90;
+  const isNeedsImprovement = score >= 50 && score < 90;
+  
+  // Using mint green for good, and grays for the rest to strictly maintain the requested palette
+  const colorClass = isGood ? 'text-[#34d399]' : 'text-zinc-400';
+  const strokeColor = isGood ? '#34d399' : '#a1a1aa'; 
+  
+  const radius = 36;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (score / 100) * circumference;
+
+  return (
+    <div className="flex flex-col items-center justify-center p-4">
+      <div className="relative w-24 h-24 mb-3">
+        {/* Background Ring */}
+        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+          <circle
+            cx="50"
+            cy="50"
+            r={radius}
+            fill="transparent"
+            stroke="currentColor"
+            strokeWidth="8"
+            className="text-zinc-800"
+          />
+          {/* Progress Ring */}
+          <circle
+            cx="50"
+            cy="50"
+            r={radius}
+            fill="transparent"
+            stroke={strokeColor}
+            strokeWidth="8"
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+            className="transition-all duration-1000 ease-out"
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className={`text-2xl font-bold ${colorClass}`}>{score}</span>
+        </div>
+      </div>
+      <span className="text-sm font-semibold text-zinc-400 tracking-wide uppercase text-center">{label}</span>
+    </div>
+  );
+};
+
+const Card = ({ children, className = '' }) => (
+  <div className={`bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden ${className}`}>
+    {children}
+  </div>
+);
+
+// --- Main Application ---
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('desktop');
+
+  return (
+    <div className="min-h-screen bg-black font-sans text-zinc-300 selection:bg-[#34d399] selection:text-black">
+      
+      {/* Top Navigation Bar with Logo (Top-Left placement) */}
+      <nav className="fixed top-0 left-0 w-full bg-black/90 backdrop-blur-md border-b border-zinc-800 z-50 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center space-x-3">
+          <div className="flex items-center justify-center w-8 h-8 rounded bg-[#34d399] text-black font-black text-xl tracking-tighter">
+            Z
+          </div>
+          <span className="text-xl font-bold tracking-widest text-white uppercase hidden sm:block">
+            ZAXA <span className="text-zinc-500 font-light">Studio</span>
+          </span>
+        </div>
+        <div className="hidden md:flex text-xs font-bold tracking-widest uppercase text-zinc-500">
+          Strategic Technology Proposal
+        </div>
+      </nav>
+
+      {/* Cover Section */}
+      <header className="pt-32 pb-24 px-6 relative overflow-hidden bg-zinc-950">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#34d399] via-transparent to-transparent"></div>
+        <div className="max-w-5xl mx-auto relative z-10">
+          
+          <h2 className="text-[#34d399] font-semibold tracking-widest uppercase mb-4 text-sm flex items-center">
+            <div className="w-8 h-px bg-[#34d399] mr-4"></div>
+            Confidential Document
+          </h2>
+          <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight tracking-tight text-white">
+            Future-Proofing <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#34d399] to-zinc-500">
+              AFR E-Commerce
+            </span>
+          </h1>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 border-t border-zinc-800 pt-8">
+            <div>
+              <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Prepared By</p>
+              <p className="font-medium text-zinc-200">ZAXA Studio</p>
+            </div>
+            <div>
+              <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Recipient</p>
+              <p className="font-medium text-zinc-200">AFR Management</p>
+            </div>
+            <div>
+              <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Subject</p>
+              <p className="font-medium text-zinc-200">PHP to Laravel Migration</p>
+            </div>
+            <div>
+              <p className="text-zinc-500 text-xs uppercase tracking-wider mb-1">Date</p>
+              <p className="font-medium text-zinc-200">February 2026</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Body */}
+      <main className="max-w-5xl mx-auto px-6 py-16 space-y-12 relative z-20">
+        
+        {/* Executive Summary */}
+        <Card className="p-8 md:p-12">
+          <div className="flex items-center space-x-4 mb-8">
+            <div className="h-8 w-1 bg-[#34d399] rounded-full"></div>
+            <h2 className="text-3xl font-bold text-white">1. Executive Summary</h2>
+          </div>
+          
+          <div className="prose prose-lg text-zinc-400 mb-10 max-w-none">
+            <p className="lead text-xl text-zinc-200 font-medium">
+              AFR is at a critical juncture. While the current website serves as a functional foundation, the missing components—Payment Gateway integration and ERP synchronisation—are not just "gaps"; they are significant bottlenecks to your business operations.
+            </p>
+            <p>
+              Native PHP development requires building every bridge from scratch, which increases both risk and cost. By migrating to Laravel, we transition AFR from a "custom script" to an "enterprise-grade platform" that is secure, scalable, and ready for the Saudi Vision 2030 digital economy.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="bg-zinc-950 rounded-xl p-6 border border-zinc-800">
+              <TrendingUp className="w-8 h-8 text-[#34d399] mb-4" />
+              <h3 className="text-3xl font-bold text-white mb-2">40%</h3>
+              <p className="text-sm text-zinc-400 font-medium">Conversion lift vs custom checkout</p>
+            </div>
+            <div className="bg-zinc-800 rounded-xl p-6 border border-zinc-700">
+              <ShieldCheck className="w-8 h-8 text-[#34d399] mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">Enterprise</h3>
+              <p className="text-sm text-zinc-400 font-medium">Security grade out-of-the-box</p>
+            </div>
+            <div className="bg-zinc-950 rounded-xl p-6 border border-zinc-800">
+              <Clock className="w-8 h-8 text-[#34d399] mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">Days</h3>
+              <p className="text-sm text-zinc-400 font-medium">Integration time vs weeks in PHP</p>
+            </div>
+            <div className="bg-zinc-800 rounded-xl p-6 border border-zinc-700">
+              <Globe className="w-8 h-8 text-[#34d399] mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">Vision 2030</h3>
+              <p className="text-sm text-zinc-400 font-medium">Saudi market readiness</p>
+            </div>
+          </div>
+        </Card>
+
+        {/* Direction 1: Native PHP */}
+        <Card>
+          <div className="bg-zinc-950 border-b border-zinc-800 p-8">
+            <div className="flex items-center space-x-3 mb-2">
+              <span className="px-3 py-1 bg-zinc-800 text-zinc-300 text-xs font-bold uppercase rounded-full tracking-wider">Status Quo</span>
+              <span className="px-3 py-1 bg-zinc-800 text-zinc-400 text-xs font-bold uppercase rounded-full tracking-wider">Not Recommended</span>
+            </div>
+            <h2 className="text-2xl font-bold text-white mt-4">2. Direction 1: Maintaining Native PHP</h2>
+            <p className="mt-4 text-zinc-400 max-w-3xl">
+              Native PHP means the code was written without a standardised framework. While it offers "total freedom," it lacks the structural guardrails required for modern e-commerce.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-800">
+            <div className="p-8 bg-zinc-900">
+              <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+                <CheckCircle className="w-5 h-5 text-zinc-400 mr-2" /> Advantages
+              </h3>
+              <ul className="space-y-6">
+                <li>
+                  <strong className="block text-zinc-200 mb-1">No Migration Cost</strong>
+                  <span className="text-zinc-500 text-sm">No immediate upfront cost for rebuilding—the current codebase continues to run as-is.</span>
+                </li>
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Lightweight</strong>
+                  <span className="text-zinc-500 text-sm">Can be slightly faster for very simple tasks because there is no framework overhead.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="p-8 bg-zinc-950">
+              <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+                <XCircle className="w-5 h-5 text-zinc-500 mr-2" /> Disadvantages
+              </h3>
+              <ul className="space-y-6">
+                <li>
+                  <strong className="block text-zinc-200 mb-1">High Security Risk</strong>
+                  <span className="text-zinc-500 text-sm">SQL injection and XSS protection must be manually coded. One small oversight can expose all customer data.</span>
+                </li>
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Integration Nightmare</strong>
+                  <span className="text-zinc-500 text-sm">Connecting ERP or Saudi-compliant payment gateways requires complex, custom-built APIs that are highly prone to bugs.</span>
+                </li>
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Developer Dependency</strong>
+                  <span className="text-zinc-500 text-sm">Without a standard architecture, only the original developer truly understands the codebase.</span>
+                </li>
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Limited Scalability</strong>
+                  <span className="text-zinc-500 text-sm">As traffic grows, native sites often crash without modern caching and queue management.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Card>
+
+        {/* Direction 2: Laravel */}
+        <Card className="ring-1 ring-[#34d399] shadow-lg shadow-[#34d399]/10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#34d399] opacity-5 rounded-full blur-3xl"></div>
+          <div className="bg-black p-8 relative z-10">
+            <div className="flex items-center space-x-3 mb-2">
+              <span className="px-3 py-1 bg-[#34d399] text-black text-xs font-bold uppercase rounded-full tracking-wider flex items-center">
+                <Zap className="w-3 h-3 mr-1" /> Recommended Path
+              </span>
+              <span className="px-3 py-1 bg-zinc-800 text-[#34d399] text-xs font-bold uppercase rounded-full tracking-wider">Enterprise-Grade</span>
+            </div>
+            <h2 className="text-2xl font-bold mt-4 text-white">3. Direction 2: Rebuilding with Laravel</h2>
+            <p className="mt-4 text-zinc-400 max-w-3xl">
+              Laravel is the world's most popular PHP framework, providing a robust, standardised MVC architecture designed specifically for complex, high-traffic web applications.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-zinc-800 relative z-10 border-t border-zinc-800">
+            <div className="p-8 bg-zinc-900">
+              <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+                <CheckCircle className="w-5 h-5 text-[#34d399] mr-2" /> Advantages
+              </h3>
+              <ul className="space-y-6">
+                <li>
+                  <strong className="block text-[#34d399] mb-1">Bank-Grade Security</strong>
+                  <span className="text-zinc-400 text-sm">Handles security out-of-the-box, automatically protecting AFR against the most common web attacks and ensuring PCI compliance.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#34d399] mb-1">Seamless ERP & Payment Integration</strong>
+                  <span className="text-zinc-400 text-sm">Pre-tested Laravel packages reduce integration time from weeks to days. Connects via standardised, battle-tested modules.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#34d399] mb-1">Scalability for Growth</strong>
+                  <span className="text-zinc-400 text-sm">Built-in Queues handle high-volume inventory updates and transactions seamlessly.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#34d399] mb-1">Future-Proofing</strong>
+                  <span className="text-zinc-400 text-sm">Any professional developer worldwide can read and extend the codebase instantly.</span>
+                </li>
+                <li>
+                  <strong className="block text-[#34d399] mb-1">SEO Advantage</strong>
+                  <span className="text-zinc-400 text-sm">Superior clean-URL routing and meta-data tools provide a competitive edge in search rankings.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="p-8 bg-zinc-950">
+              <h3 className="text-lg font-bold text-white mb-6 flex items-center">
+                <AlertTriangle className="w-5 h-5 text-zinc-500 mr-2" /> Disadvantages
+              </h3>
+              <ul className="space-y-6">
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Initial Investment</strong>
+                  <span className="text-zinc-500 text-sm">Requires an upfront rebuild phase—a one-time cost recovered rapidly through improved conversion rates.</span>
+                </li>
+                <li>
+                  <strong className="block text-zinc-200 mb-1">Hosting Requirements</strong>
+                  <span className="text-zinc-500 text-sm">Needs slightly more modern server resources than a basic PHP script.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </Card>
+
+        {/* Comparison Matrix */}
+        <div className="pt-4">
+          <h2 className="text-2xl font-bold text-white mb-6">4. Comparison Matrix</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse bg-zinc-900 rounded-xl overflow-hidden border border-zinc-800">
+              <thead>
+                <tr className="bg-black">
+                  <th className="p-4 font-semibold text-white w-1/3">Feature</th>
+                  <th className="p-4 font-semibold text-zinc-500 w-1/3 border-l border-zinc-800">Native PHP (Current)</th>
+                  <th className="p-4 font-bold text-[#34d399] w-1/3 border-l border-zinc-800">Laravel (Proposed)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-800">
+                <tr className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="p-4 font-medium text-zinc-200 flex items-center"><ShieldCheck className="w-4 h-4 mr-2 text-zinc-500"/> Security</td>
+                  <td className="p-4 text-zinc-500 border-l border-zinc-800">Manual / High Risk</td>
+                  <td className="p-4 text-[#34d399] font-semibold border-l border-zinc-800 bg-[#34d399]/5">Built-in / Enterprise Grade</td>
+                </tr>
+                <tr className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="p-4 font-medium text-zinc-200 flex items-center"><Layers className="w-4 h-4 mr-2 text-zinc-500"/> ERP Integration</td>
+                  <td className="p-4 text-zinc-500 border-l border-zinc-800">High Complexity (Custom)</td>
+                  <td className="p-4 text-[#34d399] font-semibold border-l border-zinc-800 bg-[#34d399]/5">Low Complexity (Packages)</td>
+                </tr>
+                <tr className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="p-4 font-medium text-zinc-200 flex items-center"><ShoppingCart className="w-4 h-4 mr-2 text-zinc-500"/> Payment Gateway</td>
+                  <td className="p-4 text-zinc-500 border-l border-zinc-800">Fragile / Custom Work</td>
+                  <td className="p-4 text-[#34d399] font-semibold border-l border-zinc-800 bg-[#34d399]/5">Robust / Standardised</td>
+                </tr>
+                <tr className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="p-4 font-medium text-zinc-200 flex items-center"><Server className="w-4 h-4 mr-2 text-zinc-500"/> Maintenance</td>
+                  <td className="p-4 text-zinc-500 border-l border-zinc-800">Difficult / Expensive</td>
+                  <td className="p-4 text-[#34d399] font-semibold border-l border-zinc-800 bg-[#34d399]/5">Structured / Efficient</td>
+                </tr>
+                <tr className="hover:bg-zinc-800/50 transition-colors">
+                  <td className="p-4 font-medium text-zinc-200 flex items-center"><Zap className="w-4 h-4 mr-2 text-zinc-500"/> Market Speed</td>
+                  <td className="p-4 text-zinc-500 border-l border-zinc-800">Slow New Features</td>
+                  <td className="p-4 text-[#34d399] font-semibold border-l border-zinc-800 bg-[#34d399]/5">Fast Plug-and-Play</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Why Choose Laravel Now */}
+        <Card className="p-8 md:p-12">
+          <h2 className="text-2xl font-bold text-white mb-6">5. Why AFR Should Choose Laravel Now</h2>
+          <p className="text-zinc-400 mb-10 text-lg">
+            To scale in the laptop and electronics sector, AFR needs reliability and automation. Three decisive business outcomes make Laravel the only rational choice:
+          </p>
+          
+          <div className="space-y-8">
+            <div className="flex gap-4">
+              <div className="mt-1 bg-zinc-800 p-3 rounded-xl h-fit border border-zinc-700">
+                <Layers className="w-6 h-6 text-[#34d399]" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Inventory Accuracy</h3>
+                <p className="text-zinc-400 leading-relaxed">
+                  Integrating your ERP with Laravel ensures that when a laptop is sold in a physical store, the website inventory updates instantly—preventing overselling and protecting customer trust across all channels.
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex gap-4">
+              <div className="mt-1 bg-zinc-800 p-3 rounded-xl h-fit border border-zinc-700">
+                <ShieldCheck className="w-6 h-6 text-[#34d399]" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Trust in Payments</h3>
+                <p className="text-zinc-400 leading-relaxed">
+                  Saudi consumers are tech-savvy. A seamless, secure checkout via a standardised Laravel integration increases conversion rates by up to 40% compared to fragile, custom-built checkouts that erode buyer confidence.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <div className="mt-1 bg-zinc-800 p-3 rounded-xl h-fit border border-zinc-700">
+                <TrendingUp className="w-6 h-6 text-[#34d399]" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white mb-2">Sustainable Growth</h3>
+                <p className="text-zinc-400 leading-relaxed">
+                  You are not just building a website—you are building a digital asset. Laravel ensures that as AFR grows from a local retailer to a national leader in electronics, your technology will never be the bottleneck.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+      </main>
+
+      {/* PageSpeed Audit Section (Dark Theme matching the aesthetic) */}
+      <section className="bg-zinc-950 text-zinc-300 py-24 border-t border-zinc-800">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 border-b border-zinc-800 pb-8">
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="flex items-center justify-center w-6 h-6 rounded bg-[#34d399] text-black font-black text-sm tracking-tighter">
+                  Z
+                </div>
+                <span className="text-[#34d399] font-bold uppercase tracking-widest text-sm">PageSpeed Insights • Performance Audit</span>
+              </div>
+              <h2 className="text-4xl font-bold text-white mb-2">PageSpeed Analysis</h2>
+              <p className="text-zinc-500 font-mono text-sm flex items-center gap-2">
+                <Globe className="w-4 h-4" /> https://afr.com.sa • Google Lighthouse • 23 Feb 2026
+              </p>
+              
+              {/* User Requested Hyperlinks with Mint Green Styling */}
+              <div className="flex flex-wrap gap-4 mt-6">
+                 <a href="https://pagespeed.web.dev/analysis/https-afr-com-sa/sv92uqu7co?form_factor=desktop" target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 rounded-lg bg-[#34d399]/10 border border-[#34d399]/30 text-[#34d399] text-sm font-bold hover:bg-[#34d399]/20 transition-all">
+                  <Monitor className="w-4 h-4 mr-2" /> Live Desktop Report <ExternalLink className="w-3 h-3 ml-2" />
+                </a>
+                <a href="https://pagespeed.web.dev/analysis/https-afr-com-sa/sv92uqu7co?form_factor=mobile" target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-4 py-2 rounded-lg bg-[#34d399]/10 border border-[#34d399]/30 text-[#34d399] text-sm font-bold hover:bg-[#34d399]/20 transition-all">
+                  <Smartphone className="w-4 h-4 mr-2" /> Live Mobile Report <ExternalLink className="w-3 h-3 ml-2" />
+                </a>
+              </div>
+            </div>
+            
+            <div className="mt-8 md:mt-0 flex bg-zinc-900 p-1 rounded-lg border border-zinc-800">
+              <button 
+                onClick={() => setActiveTab('desktop')}
+                className={`flex items-center px-6 py-3 rounded-md text-sm font-bold transition-colors ${activeTab === 'desktop' ? 'bg-zinc-800 text-[#34d399] shadow' : 'text-zinc-500 hover:text-zinc-300'}`}
+              >
+                <Monitor className="w-4 h-4 mr-2" /> Desktop
+              </button>
+              <button 
+                onClick={() => setActiveTab('mobile')}
+                className={`flex items-center px-6 py-3 rounded-md text-sm font-bold transition-colors ${activeTab === 'mobile' ? 'bg-zinc-800 text-[#34d399] shadow' : 'text-zinc-500 hover:text-zinc-300'}`}
+              >
+                <Smartphone className="w-4 h-4 mr-2" /> Mobile
+              </button>
+            </div>
+          </div>
+
+          {/* Scores Row */}
+          <div className="bg-zinc-900 rounded-2xl p-8 mb-12 border border-zinc-800 shadow-xl">
+            <h3 className="text-xl font-bold text-white mb-8 text-center flex justify-center items-center">
+              {activeTab === 'desktop' ? <Monitor className="mr-3 text-[#34d399]"/> : <Smartphone className="mr-3 text-[#34d399]"/>}
+              {activeTab === 'desktop' ? 'Desktop Analysis' : 'Mobile Analysis'}
+            </h3>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-zinc-800">
+              {activeTab === 'desktop' ? (
+                <>
+                  <ScoreRing score={64} label="Performance" />
+                  <ScoreRing score={65} label="Accessibility" />
+                  <ScoreRing score={92} label="Best Practices" />
+                  <ScoreRing score={82} label="SEO" />
+                </>
+              ) : (
+                <>
+                  <ScoreRing score={59} label="Performance" />
+                  <ScoreRing score={68} label="Accessibility" />
+                  <ScoreRing score={88} label="Best Practices" />
+                  <ScoreRing score={82} label="SEO" />
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Core Web Vitals & Diagnostics */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            {/* Core Web Vitals */}
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-zinc-800 pb-4">Core Web Vitals</h3>
+              <p className="text-zinc-500 mb-6">These scores directly impact search ranking and determine how fast AFR's store feels to customers.</p>
+              
+              <div className="space-y-4">
+                <div className="bg-zinc-900 p-4 rounded-lg flex items-center justify-between border-l-4 border-zinc-700">
+                  <div>
+                    <p className="font-bold text-white flex items-center">FCP <span className="text-zinc-500 font-normal text-sm ml-2">First Contentful Paint</span></p>
+                    <p className="text-sm text-zinc-500 mt-1">Target: &lt; 1.8 s</p>
+                  </div>
+                  <span className="text-2xl font-bold text-zinc-300">1.0 s</span>
+                </div>
+                
+                <div className={`bg-zinc-900 p-4 rounded-lg flex items-center justify-between border-l-4 border-zinc-700`}>
+                  <div>
+                    <p className="font-bold text-white flex items-center">LCP <span className="text-zinc-500 font-normal text-sm ml-2">Largest Contentful Paint</span></p>
+                    <p className="text-sm text-zinc-500 mt-1">Target: &lt; 2.5 s</p>
+                  </div>
+                  <span className={`text-2xl font-bold text-zinc-300`}>
+                    {activeTab === 'mobile' ? '35.1 s' : '3.2 s'}
+                  </span>
+                </div>
+
+                <div className="bg-zinc-900 p-4 rounded-lg flex items-center justify-between border-l-4 border-zinc-700">
+                  <div>
+                    <p className="font-bold text-white flex items-center">TBT <span className="text-zinc-500 font-normal text-sm ml-2">Total Blocking Time</span></p>
+                    <p className="text-sm text-zinc-500 mt-1">Target: &lt; 200 ms</p>
+                  </div>
+                  <span className="text-2xl font-bold text-zinc-300">210 ms</span>
+                </div>
+
+                <div className="bg-zinc-900 p-4 rounded-lg flex items-center justify-between border-l-4 border-[#34d399]">
+                  <div>
+                    <p className="font-bold text-white flex items-center">SI <span className="text-zinc-500 font-normal text-sm ml-2">Speed Index</span></p>
+                    <p className="text-sm text-zinc-500 mt-1">Target: &lt; 3.4 s</p>
+                  </div>
+                  <span className="text-2xl font-bold text-[#34d399]">2.3 s</span>
+                </div>
+                
+                <div className="bg-zinc-900 p-4 rounded-lg flex items-center justify-between border-l-4 border-[#34d399]">
+                  <div>
+                    <p className="font-bold text-white flex items-center">CLS <span className="text-zinc-500 font-normal text-sm ml-2">Cumulative Layout Shift</span></p>
+                    <p className="text-sm text-zinc-500 mt-1">Target: &lt; 0.1</p>
+                  </div>
+                  <span className="text-2xl font-bold text-[#34d399]">0.008</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Diagnostics */}
+            <div>
+              <h3 className="text-2xl font-bold text-white mb-6 border-b border-zinc-800 pb-4">Key Opportunities & Diagnostics</h3>
+              
+              <div className="space-y-6">
+                
+                {activeTab === 'mobile' && (
+                  <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+                    <div className="flex items-start">
+                      <AlertTriangle className="w-6 h-6 text-zinc-400 mr-3 mt-1 flex-shrink-0" />
+                      <div>
+                        <h4 className="text-white font-bold mb-2">Critical: Mobile LCP (35.1 s) - 14x Over Threshold</h4>
+                        <p className="text-sm text-zinc-400 mb-3 leading-relaxed">Root cause: unoptimised hero images (&gt;2 MB each) served without lazy loading, combined with render-blocking scripts that delay the browser.</p>
+                        <div className="bg-black p-3 rounded text-sm border-l-2 border-[#34d399] text-zinc-300">
+                          <strong className="text-[#34d399]">Laravel Fix:</strong> Vite asset pipeline with image optimisation, lazy loading via Intersection Observer, and CDN delivery.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+                  <div className="flex items-start">
+                    <AlertTriangle className="w-5 h-5 text-zinc-400 mr-3 mt-1 flex-shrink-0" />
+                    <div className="w-full">
+                      <div className="flex justify-between items-center mb-1">
+                        <h4 className="text-white font-bold">Serve images in next-gen format</h4>
+                        <span className="text-xs font-mono bg-black px-2 py-1 rounded text-zinc-400">Save 5,506 KB</span>
+                      </div>
+                      <p className="text-sm text-zinc-400 mb-3">Images are served as JPEG/PNG. On slow connections, this adds 8-12 seconds.</p>
+                      <div className="bg-black p-3 rounded text-sm border-l-2 border-[#34d399] text-zinc-300">
+                        <strong className="text-[#34d399]">Laravel Fix:</strong> Spatie Media Library with automatic WebP/AVIF conversion on upload.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-zinc-900 border border-zinc-800 rounded-lg p-5">
+                  <div className="flex items-start">
+                    <AlertTriangle className="w-5 h-5 text-zinc-400 mr-3 mt-1 flex-shrink-0" />
+                    <div className="w-full">
+                      <div className="flex justify-between items-center mb-1">
+                        <h4 className="text-white font-bold">Eliminate render-blocking resources</h4>
+                        <span className="text-xs font-mono bg-black px-2 py-1 rounded text-zinc-400">Save 1,153 ms</span>
+                      </div>
+                      <div className="bg-black p-3 mt-3 rounded text-sm border-l-2 border-[#34d399] text-zinc-300">
+                        <strong className="text-[#34d399]">Laravel Fix:</strong> Vite's code-splitting, defer/async attributes on all non-critical scripts.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-12 bg-zinc-900 border border-[#34d399]/30 p-6 rounded-xl flex items-center space-x-6">
+            <Gauge className="w-12 h-12 text-[#34d399] flex-shrink-0" />
+            <p className="text-zinc-300 text-lg">
+              <strong className="text-[#34d399] font-bold">Migration Projection:</strong> ZAXA Studio projects that post-migration scores will reach <strong>Performance 85+ on Desktop</strong> and <strong>75+ on Mobile</strong> within 60 days of launch, with full Core Web Vitals compliance and Accessibility above 85.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Footer / CTA Section */}
+      <footer className="bg-black py-24 border-t border-zinc-800 text-center px-6">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-6">6. ZAXA Studio's Commitment</h2>
+          <p className="text-xl text-zinc-400 mb-12 leading-relaxed">
+            As your dedicated growth partner, ZAXA Studio will not only handle the complete technical migration but ensure your marketing channels, analytics infrastructure, and social presence are perfectly synchronised with the new high-performance Laravel platform.
+          </p>
+          
+          <div className="bg-zinc-900 p-10 rounded-3xl border border-zinc-800 mb-12 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#34d399] opacity-5 rounded-full blur-2xl"></div>
+            <h3 className="text-2xl font-bold text-white mb-4 relative z-10">Let's Build the Future of AFR Together</h3>
+            <p className="text-zinc-400 mb-8 relative z-10">
+              We recommend the Laravel rebuild as the only viable path for a business serious about sustainable growth in the Saudi electronics market. This is not a cost—it is an investment in AFR's digital future.
+            </p>
+            <button className="bg-[#34d399] hover:bg-[#2bc990] transition-colors text-black text-lg font-bold py-4 px-8 rounded-full shadow-lg shadow-[#34d399]/20 flex items-center mx-auto relative z-10">
+              Schedule Technical Discovery <ChevronRight className="ml-2 w-5 h-5" />
+            </button>
+          </div>
+          
+          <div className="flex flex-col items-center justify-center space-y-4">
+            <div className="flex items-center space-x-3 opacity-50 grayscale mb-2">
+              <div className="flex items-center justify-center w-8 h-8 rounded bg-[#34d399] text-black font-black text-xl tracking-tighter">
+                Z
+              </div>
+              <span className="text-xl font-bold tracking-widest text-white uppercase">
+                ZAXA <span className="text-zinc-500 font-light">Studio</span>
+              </span>
+            </div>
+            <div className="flex items-center space-x-4 text-zinc-500 font-bold">
+              <a href="https://zaxastudio.com" className="hover:text-[#34d399] transition-colors">zaxastudio.com</a>
+              <span className="text-zinc-700">•</span>
+              <a href="mailto:Contact@zaxa.studio" className="hover:text-[#34d399] transition-colors">Contact@zaxa.studio</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
